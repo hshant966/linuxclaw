@@ -1,4 +1,4 @@
-<![CDATA[<div align="center">
+<div align="center">
 
 ```
  ██╗     ██╗███╗   ██╗██╗   ██╗██╗  ██╗ ██████╗██╗      █████╗ ██╗    ██╗
@@ -127,6 +127,19 @@ sudo systemctl enable --now linuxclaw
 └──────────┴──────────┴──────────┴──────────┴─────────────┘
 ```
 
+## 🐎 Hermes Agent Integration
+
+[Hermes Agent](https://github.com/hshant966) runs alongside LinuxClaw as a separate messaging-gateway process (systemd unit `hermes-gateway.service`), handling Telegram/Discord/Slack routing and forwarding to LinuxClaw's provider/tool layer. They are not merged into one binary — Hermes is the channel/gateway front-end, LinuxClaw is the agent runtime it talks to.
+
+Current status: Hermes gateway is deployed and running on Linux (systemd-managed). Termux/Android tablet deployment exists separately and has not been verified to match the Linux config 1:1 — treat as a distinct install until confirmed.
+
+## 📋 Current Status & Limitations (Honest)
+
+- Core Rust binary builds and runs; CI passing per badge above.
+- Several subsystems are explicitly marked `stub` in source and not fully implemented yet: WASM tool execution on unsupported targets, hardware peripheral introspection fallbacks, ACP channel pairing/capability parsing, plugin manifest tool wiring, gateway `node.invoke`. These fail closed with clear errors rather than silently no-op-ing — see `src/tools/wasm_tool.rs`, `src/channels/acp.rs`, `src/gateway/mod.rs`, `src/plugins/traits.rs`.
+- A few `TODO`s remain around pairing concurrency primitives and economic/tracker portfolio value — tracked in source, not blocking normal use.
+- Screenshots not yet published (see below).
+
 ## 📸 Screenshots
 
 <div align="center">
@@ -176,4 +189,3 @@ Built with 🦀 Rust and ❤️ for Linux.
 <div align="center">
 <sub>LinuxClaw is a fork of <a href="https://github.com/ZeroClaw">ZeroClaw</a> — optimized for Linux-native deployments.</sub>
 </div>
-]]>
